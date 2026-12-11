@@ -1,0 +1,17 @@
+@model InventoryMvcApp.Models.BorrowRecord
+@{ ViewData["Title"] = "Borrow record details"; }
+
+<h1>Borrow record #@Model.Id</h1>
+<dl class="row">
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.Borrower?.FullName (@Model.Borrower?.IdNumber)</dd>
+    <dt class="col-sm-3">Equipment</dt><dd class="col-sm-9">@Model.Equipment?.ItemName (@Model.Equipment?.AssetTag)</dd>
+    <dt class="col-sm-3">Quantity</dt><dd class="col-sm-9">@Model.Quantity</dd>
+    <dt class="col-sm-3">Borrow Date</dt><dd class="col-sm-9">@Model.BorrowDate.ToString("yyyy-MM-dd HH:mm")</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9"><span class="badge @(Model.IsReturned ? "bg-success" : "bg-primary")">@(Model.IsReturned ? "Returned" : "Borrowed")</span></dd>
+</dl>
+@if (!Model.IsReturned)
+{
+    <a asp-action="Return" asp-route-id="@Model.Id" class="btn btn-success">Return item</a>
+}
+<a asp-action="Index" class="btn btn-secondary">Back</a>

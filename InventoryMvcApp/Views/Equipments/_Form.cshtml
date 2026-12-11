@@ -1,0 +1,23 @@
+@model InventoryMvcApp.Models.Equipment
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+@foreach (var field in new[] { "AssetTag", "ItemName", "Brand", "UnitCost", "TotalQuantity", "AvailableStock", "DateAcquired" })
+{
+    <div class="mb-2">
+        @Html.Label(field, null, new { @class = "form-label" })
+        @Html.Editor(field, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessage(field, "", new { @class = "text-danger" })
+    </div>
+}
+<div class="mb-2">
+    <label asp-for="CategoryId" class="form-label"></label>
+    <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+        <option value="0">Select a category</option>
+    </select>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsOperational" class="form-check-input" />
+    <label asp-for="IsOperational" class="form-check-label"></label>
+</div>

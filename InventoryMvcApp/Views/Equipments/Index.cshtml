@@ -1,0 +1,33 @@
+@model List<InventoryMvcApp.Models.Equipment>
+@{ ViewData["Title"] = "Equipment Inventory"; }
+
+<h1>Equipment Inventory</h1>
+<a asp-action="Create" class="btn btn-primary mb-3">Add equipment</a>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead><tr>
+        <th>ID</th><th>Asset Tag</th><th>Item Name</th><th>Brand</th><th>Category</th><th>Unit Cost</th>
+        <th>Total</th><th>Available</th><th>Date Acquired</th><th>Status</th><th>Actions</th>
+    </tr></thead>
+    <tbody>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td>@e.Id</td><td>@e.AssetTag</td><td>@e.ItemName</td><td>@e.Brand</td>
+            <td>@e.Category?.Name</td><td>₱@e.UnitCost.ToString("N2")</td><td>@e.TotalQuantity</td>
+            <td>
+                @e.AvailableStock
+                <span class="badge @(e.AvailableStock > 0 ? "bg-success" : "bg-danger")">@(e.AvailableStock > 0 ? "Available" : "Out of Stock")</span>
+            </td>
+            <td>@e.DateAcquired.ToString("yyyy-MM-dd")</td>
+            <td><span class="badge @(e.IsOperational ? "bg-success" : "bg-warning text-dark")">@(e.IsOperational ? "Operational" : "Under Repair")</span></td>
+            <td class="text-nowrap">
+                <a asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

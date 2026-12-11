@@ -12,8 +12,30 @@ public class EquipmentsController : Controller
     private readonly ApplicationDbContext _context;
     public EquipmentsController(ApplicationDbContext context) => _context = context;
 
-    public async Task<IActionResult> Index() =>
-        View(await _context.Equipments.Include(e => e.Category).ToListAsync());
+public async Task<IActionResult> Index(string? searchString, int? categoryId)
+{
+    // Start with a query that has not hit the database yet
+    IQueryable<Equipment> query = _context.Equipments.Include(e => e.Category);
+
+    // Keyword filter: matches ItemName or AssetTag
+    if (!string.IsNullOrWhiteSpace(searchString))
+    {
+        var keyword = searchString.Trim();
+        query = query.Where(e => e.ItemName.Contains(keyword) || e.AssetTag.Contains(keyword));
+    }
+
+    // Category filter
+    if (categoryId.HasValue && categoryId.Value > 0)
+        query = query.Where(e => e.CategoryId == categoryId.Value);
+
+    // Dropdown for the filter, with the current selection kept
+    ViewBag.CategoryFilter = new SelectList(
+        await _context.Categories.OrderBy(c => c.Name).ToListAsync(),
+        "Id", "Name", categoryId);
+    ViewBag.SearchString = searchString;
+
+    return View(await query.OrderBy(e => e.ItemName).ToListAsync());
+}
 
     public async Task<IActionResult> Details(int id) => await Show(id);
 

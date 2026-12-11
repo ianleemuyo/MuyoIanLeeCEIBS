@@ -3,6 +3,21 @@
 
 <h1>Equipment Inventory</h1>
 <a asp-action="Create" class="btn btn-primary mb-3">Add equipment</a>
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="searchString" value="@ViewBag.SearchString"
+               class="form-control" placeholder="Search by item name or asset tag" />
+    </div>
+    <div class="col-md-4">
+        <select name="categoryId" asp-items="ViewBag.CategoryFilter" class="form-select">
+            <option value="">All categories</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
 <div class="table-responsive">
 <table class="table table-striped align-middle">
     <thead><tr>
@@ -28,6 +43,10 @@
             </td>
         </tr>
     }
-    </tbody>
+    </tbody> 
 </table>
+@if (!Model.Any())
+{
+    <p class="text-muted">No equipment found.</p>
+}
 </div>

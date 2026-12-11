@@ -1,0 +1,12 @@
+@model InventoryMvcApp.Models.Category
+@{ ViewData["Title"] = "Category details"; }
+
+<h1>@Model.Name</h1>
+<p>Equipment types: @Model.Equipments.Count</p>
+<ul>
+    @foreach (var e in Model.Equipments)
+    {
+        <li>@e.AssetTag: @e.ItemName</li>
+    }
+</ul>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

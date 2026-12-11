@@ -1,0 +1,33 @@
+@model InventoryMvcApp.Models.Borrower
+@{ ViewData["Title"] = "Borrower details"; }
+
+<h1>@Model.FullName</h1>
+<dl class="row">
+    <dt class="col-sm-3">ID Number</dt><dd class="col-sm-9">@Model.IdNumber</dd>
+</dl>
+
+<h4>Borrowing history</h4>
+@if (!Model.BorrowRecords.Any())
+{
+    <p class="text-muted">No borrowing records yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+    <table class="table table-sm align-middle">
+        <thead><tr><th>Equipment</th><th>Quantity</th><th>Borrow Date</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var r in Model.BorrowRecords.OrderByDescending(r => r.BorrowDate))
+        {
+            <tr>
+                <td>@r.Equipment?.ItemName (@r.Equipment?.AssetTag)</td>
+                <td>@r.Quantity</td>
+                <td>@r.BorrowDate.ToString("yyyy-MM-dd")</td>
+                <td><span class="badge @(r.IsReturned ? "bg-success" : "bg-primary")">@(r.IsReturned ? "Returned" : "Borrowed")</span></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+<a asp-action="Index" class="btn btn-secondary">Back</a>
